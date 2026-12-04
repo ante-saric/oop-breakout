@@ -13,3 +13,5 @@ bool isOpen()const;
 void processEvents();
 void draw(const Game& game);
 }
+
+
