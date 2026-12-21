@@ -7,14 +7,14 @@ Breakout je 2D arkadna igra u kojoj igrač upravlja palicom na dnu ekrana i odbi
 ### B01: Kostur projekta i iscrtavanje osnovnih elemenata
 * **Prioritet:** 1
 * **Procjena:** S
-* **Status:** u izradi
+* **Status:** Dovršeno
 * **Kako demonstrirati:** Pokrenuti aplikaciju prevedenu CMakeom; otvara se prozor veličine 800x600 u kojem su iscrtani palica, loptica te mreža običnih i čvrstih cigli.
 * **Bilješke:** Postavljen CMake s SFML 3.1.0, odvojena logika (`Game`, `Paddle`, `Ball`, `Brick`, `LevelLoader`) od prikaza (`Renderer`).
 
 ### B02: Kretanje palice i ograničenje unutar ekrana
 * **Prioritet:** 2
 * **Procjena:** S
-* **Status:** nije počelo
+* **Status:** Dovršeno
 * **Kako demonstrirati:** Pokrenuti igru i držati strelice lijevo/desno ili tipke A/D; palica se pomiče horizontalno ovisno o proteklom vremenu (`deltaTime`) i zaustavlja točno na lijevom i desnom rubu prozora.
 * **Bilješke:** Dodavanje metode `update(float dt)` u klasu `Paddle` i čitanje unosa tipkovnice u `Renderer`.
 
