@@ -1,7 +1,6 @@
 #include "Game.h"
 #include <algorithm>
 #include <cmath>
-#include <iostream>
 
 Game::Game(int width, int height)
     :screenWidth(width), screenHeight(height),
@@ -23,7 +22,6 @@ void Game::update(float dt, int paddleDirection, bool launchBall) {
     if (launchBall) {
         if(!ball.isLaunched()){
             ball.launch();
-            cout<<"Ball launched"<<endl;
         }
     }
     float paddleCenterX = paddle.getX() + paddle.getWidth() * 0.5f;
@@ -41,7 +39,6 @@ void Game::update(float dt, int paddleDirection, bool launchBall) {
         float dx = ball.getX() - closestX;
         float dy = ball.getY() - closestY;
         float r = ball.getRadius();
-        cout<<"update"<<endl;
 
         if (dx * dx + dy * dy <= r * r) {
             float offset = (ball.getX() - (px + pw * 0.5f)) / (pw * 0.5f);
@@ -54,8 +51,33 @@ void Game::update(float dt, int paddleDirection, bool launchBall) {
     if (ball.getY() - ball.getRadius() > static_cast<float>(screenHeight)) {
         ball.resetOnPaddle(paddle.getX() + paddle.getWidth() * 0.5f, paddle.getY());
     }
-    cout<<"Ball position: ("<<ball.getX()<<", "<<ball.getY()<<")"<<endl;
-    cout<<"ball launched: "<<ball.isLaunched()<<endl;
+    float r = ball.getRadius();
+    for (auto& brick : bricks) {
+        if (brick.isDestroyed()) {
+            continue;
+        }
+
+        float bx = brick.getX();
+        float by = brick.getY();
+        float bw = brick.getWidth();
+        float bh = brick.getHeight();
+
+        float closestX = std::clamp(ball.getX(), bx, bx + bw);
+        float closestY = std::clamp(ball.getY(), by, by + bh);
+        float dx = ball.getX() - closestX;
+        float dy = ball.getY() - closestY;
+
+        if (dx * dx + dy * dy <= r * r) {
+            brick.destroy();
+
+            if (std::abs(dx) > std::abs(dy)) {
+                ball.setVelocity(-ball.getVx(), ball.getVy());
+            } else {
+                ball.setVelocity(ball.getVx(), -ball.getVy());
+            }
+            break;
+        }
+    }
 
 }
 

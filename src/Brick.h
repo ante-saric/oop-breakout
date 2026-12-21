@@ -6,6 +6,7 @@ private:
     float y;
     float width;
     float height;
+    bool destroyed = false;
 
 public:
     Brick(float x, float y, float width, float height)
@@ -15,4 +16,6 @@ public:
     float getY() const { return y; }
     float getWidth() const { return width; }
     float getHeight() const { return height; }
+    bool isDestroyed() const { return destroyed; }
+    void destroy() { destroyed = true; }
 };

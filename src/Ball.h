@@ -65,6 +65,10 @@ public:
             vy = -120.0f;
         }
     }
+    void setVelocity(float newVx, float newVy) {
+        vx = newVx;
+        vy = newVy;
+    }
     bool isLaunched() const { return launched; }
     float getVx() const { return vx; }
     float getVy() const { return vy; }

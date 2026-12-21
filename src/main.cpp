@@ -24,9 +24,7 @@ int main() {
         int direction = renderer.getPaddleDirection();
 
     bool launch = renderer.isLaunchPressed();
-    if (launch) {
-    std::cout << "SPACE pressed, before update launched=" << game.getBall().isLaunched() << "\n";
-}
+    
     game.update(dt, direction, launch);     
     renderer.draw(game);
     }

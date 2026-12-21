@@ -52,6 +52,9 @@ void Renderer::draw(const Game& game) {
     window.draw(ballShape);
 
     for (const auto& brick : game.getBricks()) {
+        if (brick.isDestroyed()) {
+            continue;
+        }
         sf::RectangleShape brickShape({brick.getWidth(), brick.getHeight()});
         brickShape.setPosition({brick.getX(), brick.getY()});
         brickShape.setFillColor(sf::Color(255, 140, 0));
