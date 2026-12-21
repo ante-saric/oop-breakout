@@ -1,5 +1,6 @@
 #include "Renderer.h"
 
+
 Renderer::Renderer(unsigned int width, unsigned int height, const string& title)
     : window(sf::VideoMode({width, height}), title) {
     window.setFramerateLimit(60);
@@ -28,6 +29,10 @@ int Renderer::getPaddleDirection() const {
         dir += 1;
     }
     return dir;
+}
+
+bool Renderer::isLaunchPressed() const {
+    return sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space);
 }
 
 void Renderer::draw(const Game& game) {

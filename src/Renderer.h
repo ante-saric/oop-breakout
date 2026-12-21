@@ -1,8 +1,6 @@
 #pragma once
-#include "Game.h"
 #include <SFML/Graphics.hpp>
-#include <string>
-
+#include "Game.h"
 using namespace std;
 
 class Renderer {
@@ -14,5 +12,6 @@ public:
     bool isOpen() const;
     void processEvents();
     int getPaddleDirection() const; // AI-generated: B02 - čitanje unosa s tipkovnice
+    bool isLaunchPressed() const;
     void draw(const Game& game);
 };

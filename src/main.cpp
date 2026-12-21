@@ -1,6 +1,7 @@
 #include "Game.h"
 #include "Renderer.h"
 #include <SFML/System/Clock.hpp>
+#include <iostream>
 
 using namespace std;
 
@@ -22,8 +23,12 @@ int main() {
         renderer.processEvents();
         int direction = renderer.getPaddleDirection();
 
-        game.update(dt, direction);
-        renderer.draw(game);
+    bool launch = renderer.isLaunchPressed();
+    if (launch) {
+    std::cout << "SPACE pressed, before update launched=" << game.getBall().isLaunched() << "\n";
+}
+    game.update(dt, direction, launch);     
+    renderer.draw(game);
     }
 
     return 0;
