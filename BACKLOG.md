@@ -21,14 +21,14 @@ Breakout je 2D arkadna igra u kojoj igrač upravlja palicom na dnu ekrana i odbi
 ### B03: Fizika kretanja loptice i odbijanje od zidova i palice
 * **Prioritet:** 3
 * **Procjena:** M
-* **Status:** nije počelo
+* **Status:** Dovršeno
 * **Kako demonstrirati:** Pritisnuti tipku Space za lansiranje loptice; loptica se odbija od lijevog, desnog i gornjeg ruba ekrana te mijenja kut odbijanja ovisno o tome je li pogodila sredinu ili rubove palice.
 * **Bilješke:** Detekcija sudara krug-pravokutnik (AABB) između `Ball` i `Paddle`.
 
 ### B04: Sudar loptice s osnovnim ciglama i sustav bodova
 * **Prioritet:** 4
 * **Procjena:** M
-* **Status:** nije počelo
+* **Status:** U izradi
 * **Kako demonstrirati:** Usmjeriti lopticu prema narančastim ciglama; pri udarcu cigla nestaje s ekrana, loptica se odbija u suprotnom smjeru, a rezultat igrača se povećava za 100 bodova.
 * **Bilješke:** Polimorfni poziv `brick->onHit()` unutar klase `Game`.
 
