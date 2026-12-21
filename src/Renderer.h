@@ -13,5 +13,6 @@ public:
     Renderer(unsigned int width, unsigned int height, const string& title);
     bool isOpen() const;
     void processEvents();
+    int getPaddleDirection() const; // AI-generated: B02 - čitanje unosa s tipkovnice
     void draw(const Game& game);
 };

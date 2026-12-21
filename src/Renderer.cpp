@@ -16,6 +16,20 @@ void Renderer::processEvents() {
     }
 }
 
+// AI-generated: B02 - pretvaranje SFML unosa (A/D i strelice) u smjer -1, 0 ili +1
+int Renderer::getPaddleDirection() const {
+    int dir = 0;
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left) ||
+        sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) {
+        dir -= 1;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right) ||
+        sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
+        dir += 1;
+    }
+    return dir;
+}
+
 void Renderer::draw(const Game& game) {
     window.clear(sf::Color(25, 25, 35));
 
