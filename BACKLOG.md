@@ -28,14 +28,14 @@ Breakout je 2D arkadna igra u kojoj igrač upravlja palicom na dnu ekrana i odbi
 ### B04: Sudar loptice s osnovnim ciglama i sustav bodova
 * **Prioritet:** 4
 * **Procjena:** M
-* **Status:** U izradi
+* **Status:** Dovršeno
 * **Kako demonstrirati:** Usmjeriti lopticu prema narančastim ciglama; pri udarcu cigla nestaje s ekrana, loptica se odbija u suprotnom smjeru, a rezultat igrača se povećava za 100 bodova.
 * **Bilješke:** Polimorfni poziv `brick->onHit()` unutar klase `Game`.
 
 ### B05: Sustav života i stanja igre (Game Over i Pobjeda)
 * **Prioritet:** 5
 * **Procjena:** S
-* **Status:** nije počelo
+* **Status:** U izradi
 * **Kako demonstrirati:** Pustiti da loptica prođe ispod palice 3 puta; broj života pada na 0 i ispisuje se poruka "Game Over" s mogućnošću ponovnog pokretanja pritiskom na tipku R. Uništavanjem svih cigli prikazuje se ekran pobjede.
 * **Bilješke:** Upravljanje stanjima igre (`Menu`, `Playing`, `GameOver`, `Victory`) i prikaz teksta u `Renderer`.
 
