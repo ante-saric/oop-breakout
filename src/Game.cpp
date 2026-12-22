@@ -3,8 +3,9 @@
 #include <cmath>
 
 Game::Game(int width, int height)
-    :screenWidth(width), screenHeight(height),
-     paddle(width / 2.0f - 60.0f, height - 40.0f, 120.0f, 20.0f, 400.0f),
+    : screenWidth(width),
+      screenHeight(height),
+      paddle(width / 2.0f - 60.0f, height - 40.0f, 120.0f, 20.0f, 400.0f),
       ball(width / 2.0f, height - 60.0f, 10.0f) {
 
     for (int i = 0; i < 4; i++) {
@@ -14,16 +15,20 @@ Game::Game(int width, int height)
             bricks.emplace_back(bx, by, 80.0f, 25.0f);
         }
     }
+    ball.resetOnPaddle(paddle.getX() + paddle.getWidth() * 0.5f, paddle.getY());
 }
 
 // AI-generated: B02 - prosljeđivanje unosa i deltaTime u palicu
 void Game::update(float dt, int paddleDirection, bool launchBall) {
-    paddle.move(paddleDirection, dt, static_cast<float>(screenWidth));
-    if (launchBall) {
-        if(!ball.isLaunched()){
-            ball.launch();
-        }
+    if (state != GameState::Playing) {
+        return;
     }
+
+    paddle.move(paddleDirection, dt, static_cast<float>(screenWidth));
+    if (launchBall && !ball.isLaunched()) {
+        ball.launch();
+    }
+
     float paddleCenterX = paddle.getX() + paddle.getWidth() * 0.5f;
     ball.update(dt, static_cast<float>(screenWidth), paddleCenterX, paddle.getY());
 
@@ -48,9 +53,6 @@ void Game::update(float dt, int paddleDirection, bool launchBall) {
         }
     }
 
-    if (ball.getY() - ball.getRadius() > static_cast<float>(screenHeight)) {
-        ball.resetOnPaddle(paddle.getX() + paddle.getWidth() * 0.5f, paddle.getY());
-    }
     float r = ball.getRadius();
     for (auto& brick : bricks) {
         if (brick.isDestroyed()) {
@@ -69,6 +71,7 @@ void Game::update(float dt, int paddleDirection, bool launchBall) {
 
         if (dx * dx + dy * dy <= r * r) {
             brick.destroy();
+            score += 100;
 
             if (std::abs(dx) > std::abs(dy)) {
                 ball.setVelocity(-ball.getVx(), ball.getVy());
@@ -79,8 +82,51 @@ void Game::update(float dt, int paddleDirection, bool launchBall) {
         }
     }
 
+    // AI-generated: B04 - provjera pobjede
+    bool anyBrickAlive = false;
+    for (const auto& brick : bricks) {
+        if (!brick.isDestroyed()) {
+            anyBrickAlive = true;
+            break;
+        }
+    }
+    if (!anyBrickAlive) {
+        state = GameState::Won;
+        return;
+    }
+
+    if (ball.getY() - r > static_cast<float>(screenHeight)) {
+        lives -= 1;
+        if (lives <= 0) {
+            lives = 0;
+            state = GameState::GameOver;
+        } else {
+            ball.resetOnPaddle(paddle.getX() + paddle.getWidth() * 0.5f, paddle.getY());
+        }
+    }
+}
+
+void Game::restart() {
+    score = 0;
+    lives = 3;
+    state = GameState::Playing;
+    bricks.clear();
+
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 8; j++) {
+            float bx = 45.0f + j * 90.0f;
+            float by = 50.0f + i * 35.0f;
+            bricks.emplace_back(bx, by, 80.0f, 25.0f);
+        }
+    }
+
+    paddle = Paddle(screenWidth / 2.0f - 60.0f, screenHeight - 40.0f, 120.0f, 20.0f, 400.0f);
+    ball.resetOnPaddle(paddle.getX() + paddle.getWidth() * 0.5f, paddle.getY());
 }
 
 const Paddle& Game::getPaddle() const { return paddle; }
 const Ball& Game::getBall() const { return ball; }
 const vector<Brick>& Game::getBricks() const { return bricks; }
+int Game::getScore() const { return score; }
+int Game::getLives() const { return lives; }
+GameState Game::getState() const { return state; }

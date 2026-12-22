@@ -4,6 +4,7 @@
 Renderer::Renderer(unsigned int width, unsigned int height, const string& title)
     : window(sf::VideoMode({width, height}), title) {
     window.setFramerateLimit(60);
+    fontLoaded = font.openFromFile("assets/arial.ttf");
 }
 
 bool Renderer::isOpen() const {
@@ -35,6 +36,11 @@ bool Renderer::isLaunchPressed() const {
     return sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space);
 }
 
+
+bool Renderer::isRestartPressed() const {
+    return sf::Keyboard::isKeyPressed(sf::Keyboard::Key::R);
+}
+
 void Renderer::draw(const Game& game) {
     window.clear(sf::Color(25, 25, 35));
 
@@ -59,6 +65,26 @@ void Renderer::draw(const Game& game) {
         brickShape.setPosition({brick.getX(), brick.getY()});
         brickShape.setFillColor(sf::Color(255, 140, 0));
         window.draw(brickShape);
+    }
+   // AI-generated: B04 - HUD i tekst stanja igre (SFML 3.1.0)
+    if (fontLoaded) {
+        sf::Text hudText(font, "Score: " + to_string(game.getScore()) +
+                              "   Lives: " + to_string(game.getLives()), 20);
+        hudText.setPosition({16.f, 12.f});
+        hudText.setFillColor(sf::Color::White);
+        window.draw(hudText);
+
+        if (game.getState() == GameState::Won || game.getState() == GameState::GameOver) {
+            string msg = (game.getState() == GameState::Won)
+                ? "POBJEDA! Pritisni R"
+                : "KRAJ IGRE! Pritisni R";
+            sf::Text endText(font, msg, 32);
+            endText.setPosition({180.f, 260.f});
+            endText.setFillColor(game.getState() == GameState::Won
+                ? sf::Color::Green
+                : sf::Color::Red);
+            window.draw(endText);
+        }
     }
 
     window.display();
